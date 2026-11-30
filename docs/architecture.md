@@ -15,8 +15,8 @@ The repository demonstrates two test styles for reviewers: API automation with P
   - reqres.in and Petstore: not evaluated in depth; reqres.in is oriented to auth-style demo flows and Petstore is a shared mutable sandbox, so neither was a better fit than the options above.
     JSONPlaceholder is chosen for stability and zero setup. Persisted flows are listed as planned work in the roadmap.
 - **Playwright API suite:** a thin typed client (`PostsClient`) returns raw responses; a fixture injects it; zod schemas define the contract. Tests choose what to assert.
-- **Selenium suite:** page objects hold locators and actions; tests hold assertions. A `SiteHeader` component object is shared by every page. A fresh browser is started per test for isolation.
-- **Configuration through environment variables:** `API_BASE_URL`, `UI_BASE_URL` (default `https://djuan.dev`), `HEADLESS`.
+- **Selenium suite:** page objects hold locators and actions; tests hold assertions. A `SiteHeader` component object is shared by every page. A fresh browser is started per test for isolation and held in a ThreadLocal so parallel runs are safe. `DriverFactory` builds Chrome or Edge from `Config`; `Waits` wraps explicit waits.
+- **Configuration:** `API_BASE_URL` for the API suite. UI settings (`baseUrl`/`UI_BASE_URL`, `browser`/`BROWSER`, `headless`/`HEADLESS`) read a system property first, then the environment variable, then the default.
 - **Surefire 3.5.x** is used because it still reads the TestNG suite XML directly; 3.6 does not.
 - **CI:** separate `api` and `ui` jobs, run on PRs and pushes to `develop` and `main`.
 
