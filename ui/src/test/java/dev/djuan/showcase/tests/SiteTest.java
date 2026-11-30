@@ -58,6 +58,7 @@ public class SiteTest extends BaseTest {
         home.open();
         home.header().clickNav("Skills");
         ContentPage skills = new ContentPage(driver, "/skills");
+        skills.awaitLoaded();
         assertEquals(skills.heading(), "Skills");
         assertEquals(skills.header().currentNavLabel(), "Skills");
         assertTrue(driver.getCurrentUrl().endsWith("/skills"));

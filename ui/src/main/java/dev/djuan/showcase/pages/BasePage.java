@@ -31,6 +31,12 @@ public abstract class BasePage {
         wait.until(ExpectedConditions.visibilityOfElementLocated(readyLocator()));
     }
 
+    /** Waits for navigation to this page (for example after clicking a link) to finish. */
+    public void awaitLoaded() {
+        wait.until(ExpectedConditions.urlToBe(Config.baseUrl() + path()));
+        wait.until(ExpectedConditions.visibilityOfElementLocated(readyLocator()));
+    }
+
     public String heading() {
         return driver.findElement(By.tagName("h1")).getText();
     }
