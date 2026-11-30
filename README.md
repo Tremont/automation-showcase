@@ -1,0 +1,87 @@
+# Automation Showcase
+
+A small demonstration of test automation practices:
+
+- **API tests:** Playwright and TypeScript against [JSONPlaceholder](https://jsonplaceholder.typicode.com).
+- **UI tests:** Selenium, Java, TestNG and Maven against [djuan.dev](https://djuan.dev), using the Page Object Model.
+- **CI:** GitHub Actions, with separate API and UI jobs.
+
+It is a portfolio demonstration, not a production test framework. Part of the [Quality Engineering Portfolio](https://github.com/Tremont/quality-engineering-portfolio); profile: [github.com/Tremont](https://github.com/Tremont).
+
+## Tech stack
+
+| Area      | Tools                                                  |
+| --------- | ------------------------------------------------------ |
+| API tests | Playwright Test, TypeScript (strict), zod              |
+| UI tests  | Selenium WebDriver 4, Java 21, TestNG, Maven, Chrome   |
+| CI        | GitHub Actions (GitHub-hosted runners, dependency cache) |
+
+## Structure
+
+```
+api/                         Playwright + TypeScript project
+  src/clients/               typed API client
+  src/schemas/               zod contract schemas
+  src/fixtures.ts            Playwright fixture that injects the client
+  tests/                     API specs
+ui/                          Maven project
+  src/main/java/.../pages/   page objects and the header component
+  src/main/java/.../support/ configuration and driver factory
+  src/test/java/.../tests/   TestNG tests
+  src/test/resources/        testng.xml
+docs/                        architecture decision and roadmap
+.github/workflows/ci.yml     CI
+```
+
+## Run locally
+
+### API suite
+
+Requires Node 22.
+
+```bash
+cd api
+npm ci
+npm test            # Playwright API tests; HTML report in playwright-report/
+npm run typecheck
+```
+
+Set `API_BASE_URL` to target a different JSONPlaceholder-compatible host.
+
+### UI suite
+
+Requires JDK 21, Maven 3.9+ and Google Chrome. Selenium Manager downloads a matching driver automatically.
+
+```bash
+cd ui
+mvn test            # reports in target/surefire-reports, failure screenshots in target/screenshots
+```
+
+Environment variables: `UI_BASE_URL` (default `https://djuan.dev`) and `HEADLESS=false` to watch the browser.
+
+The UI tests are read-only and low volume (a handful of page loads per test) because the target is a real site.
+
+## CI
+
+`.github/workflows/ci.yml` runs on pull requests and pushes to `develop` and `main`:
+
+- `api` job: Node setup with npm cache, type check, Playwright API tests, uploads `playwright-report`.
+- `ui` job: Java setup with Maven cache, `mvn test`, uploads Surefire reports and failure screenshots.
+- A weekly scheduled run is included and optional; delete the `schedule` block if it is not wanted.
+
+## Design decisions
+
+See [docs/architecture.md](docs/architecture.md) for details. In short:
+
+- **API choice:** JSONPlaceholder, for stability and no authentication. restful-booker persists data but is shared and can be reset; it is listed in the roadmap.
+- **Page Object Model:** pages hold locators and actions, tests hold assertions, and `SiteHeader` is a reusable component.
+- **Typed API client with schemas:** responses are validated against zod schemas, covering positive and negative cases.
+- **Independent tests:** one browser per UI test.
+
+## Limitations
+
+- JSONPlaceholder is a mock: POST, PUT, PATCH and DELETE return realistic responses but nothing is stored, so the write tests check response contracts only.
+- Both targets are public services. Network problems or an outage can fail a run without any code change.
+- The UI suite tests the live site, so a content or markup change on `djuan.dev` may require updating the page objects.
+- Chrome only, desktop viewport only. Each UI test starts its own browser, so the suite is slow relative to its size.
+- No accessibility scanner, mobile or cross-browser coverage yet. See [docs/roadmap.md](docs/roadmap.md).
