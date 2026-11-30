@@ -94,5 +94,5 @@ See [docs/architecture.md](docs/architecture.md) for details. In short:
 - JSONPlaceholder is a mock: POST, PUT, PATCH and DELETE return realistic responses but nothing is stored, so the write tests check response contracts only.
 - Both targets are public services. Network problems or an outage can fail a run without any code change.
 - The UI suite tests the live site, so a content or markup change on `djuan.dev` may require updating the page objects.
-- Chrome and Edge only (verified locally and in CI, see below), desktop viewport only. Each UI test starts its own browser, so the suite is slow relative to its size.
+- Chrome and Edge only (smoke and regression verified locally on Windows; regression verified on ubuntu-latest in both browsers via a manual run), desktop viewport only. Each UI test starts its own browser, so the suite is slow relative to its size.
 - No accessibility scanner, mobile or Firefox coverage yet. See [docs/roadmap.md](docs/roadmap.md).
