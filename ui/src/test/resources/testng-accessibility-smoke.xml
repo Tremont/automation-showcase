@@ -1,0 +1,17 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="djuan.dev accessibility smoke suite" verbose="1">
+  <listeners>
+    <listener class-name="dev.djuan.showcase.support.ScreenshotListener"/>
+    <listener class-name="dev.djuan.showcase.accessibility.AccessibilityReportListener"/>
+  </listeners>
+  <test name="Accessibility (smoke)">
+    <groups>
+      <run>
+        <include name="smoke-accessibility"/>
+      </run>
+    </groups>
+    <packages>
+      <package name="dev.djuan.showcase.accessibility"/>
+    </packages>
+  </test>
+</suite>
