@@ -7,11 +7,13 @@ import static org.testng.Assert.assertTrue;
 import dev.djuan.showcase.pages.ContactPage;
 import dev.djuan.showcase.pages.ContentPage;
 import dev.djuan.showcase.pages.HomePage;
+import dev.djuan.showcase.pages.SkillsPage;
 import dev.djuan.showcase.pages.SiteHeader.Theme;
 import java.util.List;
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
 
+@Test(groups = "regression")
 public class SiteTest extends BaseTest {
 
     private static final List<String> NAV =
@@ -39,7 +41,7 @@ public class SiteTest extends BaseTest {
 
     @Test(description = "Home page shows the name as the single h1")
     public void homeHeading() {
-        HomePage home = new HomePage(driver);
+        HomePage home = new HomePage(driver());
         home.open();
         assertEquals(home.heading(), "Djuan Ellis");
         assertEquals(home.headingCount(), 1);
@@ -47,26 +49,26 @@ public class SiteTest extends BaseTest {
 
     @Test(description = "Primary navigation lists every section in order")
     public void primaryNavigationLabels() {
-        HomePage home = new HomePage(driver);
+        HomePage home = new HomePage(driver());
         home.open();
         assertEquals(home.header().navLabels(), NAV);
     }
 
     @Test(description = "Clicking a nav link opens the page and marks it as current")
     public void navigationMarksCurrentPage() {
-        HomePage home = new HomePage(driver);
+        HomePage home = new HomePage(driver());
         home.open();
         home.header().clickNav("Skills");
-        ContentPage skills = new ContentPage(driver, "/skills");
+        SkillsPage skills = new SkillsPage(driver());
         skills.awaitLoaded();
         assertEquals(skills.heading(), "Skills");
         assertEquals(skills.header().currentNavLabel(), "Skills");
-        assertTrue(driver.getCurrentUrl().endsWith("/skills"));
+        assertTrue(driver().getCurrentUrl().endsWith("/skills"));
     }
 
     @Test(dataProvider = "pages", description = "Each page has one h1, a title, lang and a main landmark")
     public void pageSemantics(String path, String expectedHeading) {
-        ContentPage page = new ContentPage(driver, path);
+        ContentPage page = new ContentPage(driver(), path);
         page.open();
         assertEquals(page.heading(), expectedHeading);
         assertEquals(page.headingCount(), 1);
@@ -79,11 +81,11 @@ public class SiteTest extends BaseTest {
 
     @Test(description = "Theme toggle switches between dark and light and persists across reload")
     public void themeToggle() {
-        HomePage home = new HomePage(driver);
+        HomePage home = new HomePage(driver());
         home.open();
         home.header().selectTheme(Theme.DARK);
         assertTrue(home.header().isDarkApplied());
-        driver.navigate().refresh();
+        driver().navigate().refresh();
         home.open();
         assertTrue(home.header().isDarkApplied(), "dark theme should persist after reload");
         home.header().selectTheme(Theme.LIGHT);
@@ -92,7 +94,7 @@ public class SiteTest extends BaseTest {
 
     @Test(description = "Contact page links to the GitHub profile")
     public void contactLinksToGitHub() {
-        ContactPage contact = new ContactPage(driver);
+        ContactPage contact = new ContactPage(driver());
         contact.open();
         assertTrue(
                 contact.contentLinkHrefs().contains("https://github.com/Tremont"),

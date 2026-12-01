@@ -16,7 +16,7 @@
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <selenium.version>4.54.0</selenium.version>
     <testng.version>7.12.0</testng.version>
-    <suiteXmlFile>src/test/resources/testng.xml</suiteXmlFile>
+    <suiteXmlFile>src/test/resources/testng-regression.xml</suiteXmlFile>
   </properties>
 
   <dependencies>

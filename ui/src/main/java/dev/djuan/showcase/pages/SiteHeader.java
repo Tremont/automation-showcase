@@ -1,12 +1,10 @@
 package dev.djuan.showcase.pages;
 
+import dev.djuan.showcase.support.Waits;
 import java.util.List;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
-import org.openqa.selenium.support.ui.ExpectedConditions;
-import org.openqa.selenium.support.ui.WebDriverWait;
-import dev.djuan.showcase.support.Config;
 
 /** Page component: the primary navigation and theme toggle in the site header. */
 public class SiteHeader {
@@ -14,11 +12,11 @@ public class SiteHeader {
     private static final By CURRENT_LINK = By.cssSelector("nav[aria-label='Primary'] a[aria-current='page']");
 
     private final WebDriver driver;
-    private final WebDriverWait wait;
+    private final Waits waits;
 
     public SiteHeader(WebDriver driver) {
         this.driver = driver;
-        this.wait = new WebDriverWait(driver, Config.timeout());
+        this.waits = new Waits(driver);
     }
 
     public List<String> navLabels() {
@@ -39,7 +37,7 @@ public class SiteHeader {
 
     public void selectTheme(Theme theme) {
         driver.findElement(themeButton(theme)).click();
-        wait.until(ExpectedConditions.attributeToBe(themeButton(theme), "aria-pressed", "true"));
+        waits.attributeIs(themeButton(theme), "aria-pressed", "true");
     }
 
     public boolean isDarkApplied() {

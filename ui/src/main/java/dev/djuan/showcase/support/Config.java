@@ -1,20 +1,34 @@
 package dev.djuan.showcase.support;
 
 import java.time.Duration;
+import java.util.Locale;
 
-/** Test configuration read from environment variables, with safe defaults. */
+/** Test configuration. System properties win over environment variables, then defaults apply. */
 public final class Config {
     private Config() {}
 
-    /** Site under test. Override with UI_BASE_URL (no trailing slash needed). */
+    private static String read(String property, String env, String fallback) {
+        String value = System.getProperty(property);
+        if (value == null || value.isBlank()) {
+            value = System.getenv(env);
+        }
+        return value == null || value.isBlank() ? fallback : value.trim();
+    }
+
+    /** Site under test. Override with -DbaseUrl or UI_BASE_URL (no trailing slash needed). */
     public static String baseUrl() {
-        String url = System.getenv().getOrDefault("UI_BASE_URL", "https://djuan.dev");
+        String url = read("baseUrl", "UI_BASE_URL", "https://djuan.dev");
         return url.endsWith("/") ? url.substring(0, url.length() - 1) : url;
     }
 
-    /** Headless unless HEADLESS=false. */
+    /** Browser name: chrome (default) or edge. Override with -Dbrowser or BROWSER. */
+    public static String browser() {
+        return read("browser", "BROWSER", "chrome").toLowerCase(Locale.ROOT);
+    }
+
+    /** Headless unless -Dheadless=false or HEADLESS=false. */
     public static boolean headless() {
-        return !"false".equalsIgnoreCase(System.getenv().getOrDefault("HEADLESS", "true"));
+        return !"false".equalsIgnoreCase(read("headless", "HEADLESS", "true"));
     }
 
     public static Duration timeout() {

@@ -1,40 +1,39 @@
 package dev.djuan.showcase.pages;
 
 import dev.djuan.showcase.support.Config;
+import dev.djuan.showcase.support.Waits;
 import java.util.List;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
-import org.openqa.selenium.support.ui.ExpectedConditions;
-import org.openqa.selenium.support.ui.WebDriverWait;
 
 /** Shared behaviour for every page: navigation, waits and page-level semantics. */
 public abstract class BasePage {
     protected final WebDriver driver;
-    protected final WebDriverWait wait;
+    protected final Waits waits;
 
     protected BasePage(WebDriver driver) {
         this.driver = driver;
-        this.wait = new WebDriverWait(driver, Config.timeout());
+        this.waits = new Waits(driver);
     }
 
     /** Path relative to the base URL, for example "/contact". */
     protected abstract String path();
 
-    /** Selector that is present once the page has rendered. */
+    /** Locator that is visible once the page has rendered. */
     protected By readyLocator() {
         return By.tagName("h1");
     }
 
     public void open() {
         driver.get(Config.baseUrl() + path());
-        wait.until(ExpectedConditions.visibilityOfElementLocated(readyLocator()));
+        waits.visible(readyLocator());
     }
 
     /** Waits for navigation to this page (for example after clicking a link) to finish. */
     public void awaitLoaded() {
-        wait.until(ExpectedConditions.urlToBe(Config.baseUrl() + path()));
-        wait.until(ExpectedConditions.visibilityOfElementLocated(readyLocator()));
+        waits.urlIs(Config.baseUrl() + path());
+        waits.visible(readyLocator());
     }
 
     public String heading() {
@@ -63,6 +62,25 @@ public abstract class BasePage {
 
     public List<WebElement> imagesWithoutAlt() {
         return driver.findElements(By.cssSelector("img:not([alt])"));
+    }
+
+    /** Visible text of the h2 headings inside main. */
+    public List<String> sectionHeadings() {
+        return textsOf(By.cssSelector("main h2"));
+    }
+
+    /** Visible text of the h3 headings inside main. */
+    public List<String> subHeadings() {
+        return textsOf(By.cssSelector("main h3"));
+    }
+
+    /** How many elements inside main show exactly this text (used for source labels). */
+    public long labelCount(String label) {
+        return textsOf(By.cssSelector("main span, main p")).stream().filter(label::equals).count();
+    }
+
+    protected List<String> textsOf(By locator) {
+        return driver.findElements(locator).stream().map(WebElement::getText).toList();
     }
 
     public SiteHeader header() {
