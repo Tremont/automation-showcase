@@ -1,0 +1,16 @@
+{
+  "name": "automation-showcase-api",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Playwright + TypeScript API test suite (JSONPlaceholder)",
+  "scripts": {
+    "test": "playwright test",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^22",
+    "typescript": "^5",
+    "zod": "^4.6.7"
+  }
+}

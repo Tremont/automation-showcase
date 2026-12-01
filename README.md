@@ -13,7 +13,7 @@ It is a portfolio demonstration, not a production test framework. Part of the [Q
 | Area      | Tools                                                  |
 | --------- | ------------------------------------------------------ |
 | API tests | Playwright Test, TypeScript (strict), zod              |
-| UI tests  | Selenium WebDriver 4, Java 21, TestNG, Maven, Chrome   |
+| UI tests  | Selenium WebDriver 4, Java 21, TestNG, Maven, Chrome, Edge |
 | CI        | GitHub Actions (GitHub-hosted runners, dependency cache) |
 
 ## Structure
@@ -28,7 +28,7 @@ ui/                          Maven project
   src/main/java/.../pages/   page objects and the header component
   src/main/java/.../support/ configuration and driver factory
   src/test/java/.../tests/   TestNG tests
-  src/test/resources/        testng.xml
+  src/test/resources/        testng-smoke.xml, testng-regression.xml
 docs/                        architecture decision and roadmap
 .github/workflows/ci.yml     CI
 ```
@@ -50,14 +50,26 @@ Set `API_BASE_URL` to target a different JSONPlaceholder-compatible host.
 
 ### UI suite
 
-Requires JDK 21, Maven 3.9+ and Google Chrome. Selenium Manager downloads a matching driver automatically.
+Requires JDK 21, Maven 3.9+ and Google Chrome or Microsoft Edge. Selenium Manager downloads a matching driver automatically.
 
 ```bash
 cd ui
-mvn test            # reports in target/surefire-reports, failure screenshots in target/screenshots
+mvn test                                                      # regression suite (default), Chrome
+mvn test -DsuiteXmlFile=src/test/resources/testng-smoke.xml   # smoke suite only
+mvn test -Dbrowser=edge                                       # run in Edge
 ```
 
-Environment variables: `UI_BASE_URL` (default `https://djuan.dev`) and `HEADLESS=false` to watch the browser.
+Reports are written to `target/surefire-reports` and failure screenshots to `target/screenshots`.
+
+Settings are read from a system property first, then an environment variable, then the default:
+
+| Setting  | Property   | Environment variable | Default                                                      |
+| -------- | ---------- | -------------------- | ------------------------------------------------------------ |
+| Site URL | `baseUrl`  | `UI_BASE_URL`        | `https://djuan.dev`                                          |
+| Browser  | `browser`  | `BROWSER`            | `chrome` (or `edge`; any other value fails with a clear error) |
+| Headless | `headless` | `HEADLESS`           | `true` (set `false` to watch the browser)                  |
+
+Suites: `smoke` is a short check that each main page loads, navigates, has the right title and shows its key content. The `regression` suite runs every test, including the smoke group. The driver is held in a ThreadLocal, and waits are explicit (no `Thread.sleep`, no implicit waits).
 
 The UI tests are read-only and low volume (a handful of page loads per test) because the target is a real site.
 
@@ -66,8 +78,7 @@ The UI tests are read-only and low volume (a handful of page loads per test) bec
 `.github/workflows/ci.yml` runs on pull requests and pushes to `develop` and `main`:
 
 - `api` job: Node setup with npm cache, type check, Playwright API tests, uploads `playwright-report`.
-- `ui` job: Java setup with Maven cache, `mvn test`, uploads Surefire reports and failure screenshots.
-- A weekly scheduled run is included and optional; delete the `schedule` block if it is not wanted.
+- `ui` job: a Chrome and Edge matrix. Pull requests and pushes run the smoke suite; the weekly scheduled run and manual `workflow_dispatch` runs run the full regression suite. Each browser uploads Surefire reports and failure screenshots. The schedule is optional; delete the `schedule` block if it is not wanted.
 
 ## Design decisions
 
@@ -83,5 +94,5 @@ See [docs/architecture.md](docs/architecture.md) for details. In short:
 - JSONPlaceholder is a mock: POST, PUT, PATCH and DELETE return realistic responses but nothing is stored, so the write tests check response contracts only.
 - Both targets are public services. Network problems or an outage can fail a run without any code change.
 - The UI suite tests the live site, so a content or markup change on `djuan.dev` may require updating the page objects.
-- Chrome only, desktop viewport only. Each UI test starts its own browser, so the suite is slow relative to its size.
-- No accessibility scanner, mobile or cross-browser coverage yet. See [docs/roadmap.md](docs/roadmap.md).
+- Chrome and Edge only (smoke and regression verified locally on Windows; regression verified on ubuntu-latest in both browsers via a manual run), desktop viewport only. Each UI test starts its own browser, so the suite is slow relative to its size.
+- No accessibility scanner, mobile or Firefox coverage yet. See [docs/roadmap.md](docs/roadmap.md).
