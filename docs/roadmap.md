@@ -11,6 +11,8 @@ Status of the test suites. This is a small demonstration project; the list is a 
 - UI: navigation labels and current-page marking, per-page semantics (one `h1`, title, `lang`, main landmark, skip link, image alt), theme toggle with persistence, contact page GitHub link.
 - UI: `DriverFactory` for Chrome and Edge, `Config` (property, then environment variable, then default), `Waits` helper, ThreadLocal driver in `BaseTest`, screenshot-on-failure listener.
 - UI: `smoke` suite (`testng-smoke.xml`) and full `regression` suite (`testng-regression.xml`).
+- UI: accessibility suite (axe-core via axe-selenium-java): five pages in light and dark themes, `accessibility` and `smoke-accessibility` groups, `AccessibilityReport` (console, JSON, text), screenshots on violations. See `docs/accessibility.md`.
+- CI: accessibility job (smoke on PRs, full on schedule or manual dispatch).
 - CI: UI job runs the smoke suite in a Chrome and Edge matrix on PRs; regression on schedule or manual dispatch.
 - CI: separate API and UI jobs on GitHub-hosted runners with dependency caching and report artifacts.
 
@@ -24,6 +26,7 @@ Status of the test suites. This is a small demonstration project; the list is a 
 - API: shared response-time and header assertions as reusable helpers.
 - UI: mobile navigation (menu open/close, Escape to close) at a narrow viewport.
 - UI: keyboard-only navigation checks (focus order, visible focus).
-- UI: an axe-core accessibility scan.
+- UI: manual and assistive-technology testing notes (screen reader, keyboard, zoom), which axe cannot replace.
+- Accessibility: a documented known-issues baseline file if a real site issue is ever accepted rather than fixed.
 - CI: publish the Surefire report as a readable HTML summary in the job output.
 - Firefox in the UI matrix.
