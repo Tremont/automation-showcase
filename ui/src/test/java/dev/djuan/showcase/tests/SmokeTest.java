@@ -68,7 +68,13 @@ public class SmokeTest extends BaseTest {
         assertEquals(page.heading(), "Skills");
         assertEquals(
                 page.sectionHeadings(),
-                List.of("Automation", "API Testing", "CI/CD", "Programming Languages", "AI-Assisted Engineering"));
+                List.of(
+                        "Quality Engineering and Test Practices",
+                        "Automation",
+                        "API Testing",
+                        "CI/CD",
+                        "Programming Languages",
+                        "AI-Assisted Engineering"));
         assertTrue(page.labelCount(SOURCE_LABEL_INDUSTRY) > 0, "industry label missing");
     }
 
