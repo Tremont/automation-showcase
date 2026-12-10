@@ -1,0 +1,17 @@
+{
+  "name": "automation-showcase-cypress",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Cypress UI smoke tests for djuan.dev, independent of the Selenium and Playwright suites.",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "cypress run",
+    "test:chrome": "cypress run --browser chrome",
+    "open": "cypress open"
+  },
+  "devDependencies": {
+    "cypress": "^16.5.1",
+    "mocha-junit-reporter": "^2.2.1",
+    "typescript": "^7.0.2"
+  }
+}

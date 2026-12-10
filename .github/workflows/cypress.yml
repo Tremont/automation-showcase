@@ -1,0 +1,49 @@
+name: Cypress
+
+# Separate from ci.yml so the Selenium, Playwright and accessibility jobs are unaffected.
+on:
+  pull_request:
+    paths:
+      - "cypress/**"
+      - ".github/workflows/cypress.yml"
+  push:
+    branches: [develop, main]
+    paths:
+      - "cypress/**"
+      - ".github/workflows/cypress.yml"
+  workflow_dispatch:
+  schedule:
+    - cron: "0 6 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  cypress:
+    name: Cypress smoke (Chrome)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: cypress
+    env:
+      CYPRESS_BASE_URL: https://djuan.dev
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: cypress/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npx cypress run --browser chrome
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: cypress-reports
+          path: |
+            cypress/cypress/screenshots/
+            cypress/cypress/videos/
+            cypress/results/
+          if-no-files-found: ignore

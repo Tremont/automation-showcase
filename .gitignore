@@ -7,3 +7,8 @@ target/
 *.log
 .env
 .env.*
+
+# Cypress output
+cypress/cypress/screenshots
+cypress/cypress/videos
+cypress/results
