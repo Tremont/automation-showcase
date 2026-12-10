@@ -39,9 +39,9 @@ The base URL defaults to `https://djuan.dev` and is read from `CYPRESS_BASE_URL`
 
 `.github/workflows/cypress.yml` is separate from `ci.yml`. It runs on pull requests and pushes that touch `cypress/`, weekly, and manually, using Chrome on `ubuntu-latest`.
 
-## Known issue on the live site
+## React hydration error #418 (Cypress artifact)
 
-The site currently throws React hydration error #418 on page load. The support file ignores only that specific error so the smoke checks can run; any other uncaught application exception still fails the test. Remove the handler in `cypress/support/e2e.ts` once the site is fixed.
+Under Cypress the site reports React hydration error #418 on page load. This is not a site defect: Cypress injects its own script into `<head>`, which changes the head that React expects. The error does not appear in a plain Chromium browser, on the live site or a local dev server. The support file ignores only that specific error; any other uncaught application exception still fails the test.
 
 ## Why Cypress
 
