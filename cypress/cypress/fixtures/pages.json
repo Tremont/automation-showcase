@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Home",
+    "path": "/",
+    "title": "Djuan Ellis | Quality Engineer",
+    "heading": "Djuan Ellis",
+    "sections": [
+      "Professional summary",
+      "Verified career highlights",
+      "Tools and languages"
+    ]
+  },
+  {
+    "name": "Skills",
+    "path": "/skills",
+    "title": "Skills | Djuan Ellis",
+    "heading": "Skills",
+    "sections": [
+      "Quality Engineering and Test Practices",
+      "Automation",
+      "API Testing",
+      "CI/CD",
+      "Programming Languages",
+      "AI-Assisted Engineering"
+    ]
+  },
+  {
+    "name": "Projects",
+    "path": "/projects",
+    "title": "Projects | Djuan Ellis",
+    "heading": "Projects",
+    "sections": ["Portfolio projects"],
+    "cards": [
+      "Quality Engineering Portfolio",
+      "Playwright Automation Demonstrations",
+      "Bruno API Testing Examples",
+      "AI-Assisted Test Creation Workflow",
+      "Self-Hosted NAS Infrastructure",
+      "Cloudflare Tunnel Deployment"
+    ]
+  }
+]

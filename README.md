@@ -30,7 +30,8 @@ ui/                          Maven project
   src/test/java/.../tests/   TestNG tests
   src/test/resources/        testng-smoke.xml, testng-regression.xml, testng-accessibility*.xml
   src/test/java/.../accessibility/  axe-core scanner, report and tests
-docs/                        architecture decision and roadmap
+cypress/                     independent Cypress + TypeScript smoke suite (see docs/cypress-framework.md)
+docs/                        architecture decision, roadmap, framework docs
 .github/workflows/ci.yml     CI
 ```
 
@@ -77,6 +78,10 @@ The UI tests are read-only and low volume (a handful of page loads per test) bec
 ## Accessibility suite
 
 Selenium + axe-core (`axe-selenium-java`) scans of Home, Professional Experience, Skills, Projects and Contact in the light and dark themes. Run it with `mvn test "-DsuiteXmlFile=src/test/resources/testng-accessibility.xml"`. See [docs/accessibility.md](docs/accessibility.md) for what it checks and its limits. It is not part of the default regression suite.
+
+## Cypress suite
+
+A separate Cypress + TypeScript smoke suite (own `package.json`, run with `cd cypress && npm ci && npm test`). See [docs/cypress-framework.md](docs/cypress-framework.md) and the [Selenium / Cypress / Playwright comparison](docs/framework-comparison.md). It runs in its own workflow, `cypress.yml`.
 
 ## CI
 
